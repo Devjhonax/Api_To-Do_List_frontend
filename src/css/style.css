@@ -1,0 +1,382 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    padding: 0 200px;
+    background: linear-gradient(135deg, #176a46, #08c171);
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    height: 85%;
+    background-color: rgb(255, 255, 255);
+    border-radius: 15px;
+    box-shadow: -10px 10px 15px rgba(34, 34, 34, 0.791);
+}
+
+.title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 15%;
+}
+
+.tasks {
+    display: flex;
+    flex-direction: column;
+    height: 90%;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 30px;
+    background: linear-gradient(135deg, #cdcdcd, #ffffff);
+    box-shadow: inset 0px 2px 5px rgba(133, 133, 133, 0.791);
+    border-radius: 0 0 15px 15px;
+}
+
+.tasks h2 {
+    color: #1c7f54;
+    font-size: 1.3rem;
+}
+
+.controllers {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 15px;
+}
+
+.listTasks {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    height: 100%;
+    overflow-y: scroll;
+    padding: 10px;
+    width: 100%;
+}
+
+.btnControll {
+    background-color: #ffffffff;
+    font-size: 1.1rem;
+    padding: 10px 25px;
+    border-radius: 8px;
+    border: none;
+    box-shadow: -3px 5px 7px rgba(94, 93, 93, 0.791);
+    transition: .5s;
+}
+
+.btnControllActive {
+    color: #ffffffff;
+    background: linear-gradient(100deg, #0e4f33, #219865);
+}
+
+.btnControll:hover {
+    cursor: pointer;
+    color: #ffffffff;
+    background: linear-gradient(100deg, #0e4f33, #219865);
+}
+
+.task {
+    padding: 15px;
+    background-color: #ffffffff;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    box-shadow: -3px 5px 7px rgba(94, 93, 93, 0.791);
+}
+
+.infor {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.divSpan {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 15px;
+}
+
+.btnUpdate {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 10px;
+    background: linear-gradient(130deg, rgb(167, 176, 0), rgb(217, 210, 0));
+    border: none;
+    background-color: transparent;
+    border-radius: 10px;
+    color: #ffffff;
+    font-weight: 545;
+    box-shadow: -3px 5px 7px rgba(94, 93, 93, 0.791);
+}
+
+.btnUpdate:hover{
+    cursor: pointer;
+    background: linear-gradient(130deg, rgb(119, 125, 0), rgb(156, 151, 0));
+}
+
+span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #cdcdcd;
+    padding: 5px 10px;
+    height: 25px;
+    border-radius: 50px;
+}
+
+.btns {
+    display: flex;
+    width: 100%;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btns button {
+    padding: 10px 25px;
+    border-radius: 8px;
+    border: none;
+    font-size: medium;
+    color: #ffffffff;
+    transition: .5s;
+    box-shadow: -3px 5px 7px rgba(94, 93, 93, 0.791);
+}
+
+.btnDelete {
+    background: linear-gradient(0deg, rgb(159, 34, 32), rgb(210, 47, 44));
+}
+
+.btnDelete:hover {
+    cursor: pointer;
+    background: linear-gradient(0deg, rgb(116, 24, 22), rgb(157, 36, 34));
+}
+
+.btnAdd {
+    background: linear-gradient(0deg, rgb(32, 159, 38), rgb(44, 210, 94));
+}
+
+.btnAdd:hover {
+    cursor: pointer;
+    background: linear-gradient(0deg, rgb(22, 111, 27), rgb(31, 146, 65));
+}
+
+.popups {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(2px);
+    background: rgba(87, 86, 86, 0.243);
+}
+
+.offPopup {
+    z-index: -1;
+}
+
+.popup {
+    display: flex;
+    flex-direction: column;
+    padding: 0 20px;
+    border-radius: 8px;
+    width: 40%;
+    background: linear-gradient(135deg, #d5d5d5, #ffffff);
+    box-shadow: -5px 5px 10px rgba(94, 93, 93, 0.791);
+}
+
+.popupAdd {
+    position: absolute;
+    z-index: -1;
+    overflow: hidden;
+    width: 0;
+    height: 0;
+}
+
+.popupDel {
+    position: absolute;
+    overflow: hidden;
+    width: 0;
+    height: 0;
+    z-index: -1;
+}
+
+.popupUpdate{
+    position: absolute;
+    overflow: hidden;
+    width: 0;
+    height: 0;
+    z-index: -1;
+}
+
+.titlePop {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid rgb(196, 196, 196);
+}
+
+.titlePop button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: none;
+    background-color: rgb(225, 224, 224);
+    box-shadow: -2px 2px 5px rgba(94, 93, 93, 0.791);
+    transition: linear .3s;
+}
+
+.titlePop button:hover {
+    cursor: pointer;
+    background-color: rgb(184, 184, 184);
+}
+
+.inputs {
+    padding: 15px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-bottom: 1px solid rgb(196, 196, 196);
+}
+
+.inputs input,
+select,
+textarea {
+    padding: 5px 10px;
+    border: 1px solid rgb(190, 189, 189);
+    border-radius: 5px;
+    font-size: .9rem;
+    font-weight: lighter;
+}
+
+.btnPopup {
+    display: flex;
+    padding: 15px 0;
+    justify-content: flex-end;
+}
+
+.btnPopup button {
+    padding: 8px 15px;
+    color: #ffffffff;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: none;
+    box-shadow: -2px 2px 5px rgba(94, 93, 93, 0.791);
+}
+
+@media (max-width: 1024px) {
+    body {
+        padding: 0 60px;
+    }
+
+    .popup {
+        width: 60%;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 20px;
+    }
+
+    main {
+        height: 90%;
+    }
+
+    .controllers {
+        flex-wrap: wrap;
+    }
+
+    .btnControll {
+        padding: 8px 18px;
+        font-size: 1rem;
+    }
+
+    .popup {
+        width: 80%;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    main {
+        width: 100%;
+        border-radius: 10px;
+    }
+
+    .tasks {
+        padding: 15px;
+    }
+
+    .listTasks{
+        overflow-y: scroll;
+        height: 60%;
+    }
+
+    .tasks h2 {
+        font-size: 1.1rem;
+        text-align: center;
+    }
+
+    .task {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .divSpan {
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    span {
+        align-self: flex-start;
+    }
+
+    .btns {
+        flex-direction: column;
+    }
+
+    .btns button {
+        width: 100%;
+    }
+
+    .popup {
+        width: 95%;
+        padding: 15px;
+    }
+
+    .titlePop h2 {
+        font-size: 1.1rem;
+    }
+
+    .inputs input,
+    select,
+    textarea {
+        font-size: 0.85rem;
+    }
+}

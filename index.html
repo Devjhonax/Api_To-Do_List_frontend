@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./src/css/style.css">
+    <title>To Do List</title>
+</head>
+
+<body>
+    <main>
+        <section class="title">
+            <h1>TO DO LIST</h1>
+        </section>
+
+        <section class="tasks">
+            <h2>Acompanhe suas tarefas</h2>
+
+            <div class="controllers">
+                <button id="todo" class="btnControll btnControllActive">Todos</button>
+                <button id="fazer" class="btnControll">Não iniciado</button>
+                <button id="andamento" class="btnControll">Em andamento</button>
+                <button id="concluido" class="btnControll">Concluído</button>
+            </div>
+
+            <div class="listTasks" id="listTasks">
+            </div>
+
+            <div class="btns">
+                <button id="btnDelete" class="btnDelete">
+                    Deletar tarefa
+                </button>
+
+                <button id="btnAdd" class="btnAdd">
+                    Adicionar tarefa
+                </button>
+            </div>
+        </section>
+
+
+    </main>
+
+    <section id="popups" class="popups offPopup">
+
+        <div id="popupAdd" class="popup popupAdd">
+            <div class="titlePop">
+                <h2>Adicionar tarefa</h2>
+
+                <button class="btnClose">X</button>
+            </div>
+
+            <div class="inputs">
+                <label for="">Título</label>
+                <input id="titulo" type="text" placeholder="Título">
+
+                <label for="">Descrição</label>
+                <textarea id="descripition" placeholder="Descrição"></textarea>
+
+                <label for="">Status</label>
+                <select id="status">
+                    <option value="">Selecione o status</option>
+                    <option value="a fazer">A fazer</option>
+                    <option value="em andamento">Em andamento</option>
+                    <option value="concluído">Concluído</option>
+                </select>
+            </div>
+
+            <div class="btnPopup">
+                <button id="sendTask" class="btnAdd">
+                    Adicionar tarefa
+                </button>
+            </div>
+        </div>
+
+        <div id="popupDel" class="popup popupDel">
+            <div class="titlePop">
+                <h2>Deletar tarefa</h2>
+
+                <button class="btnClose">X</button>
+            </div>
+
+            <div class="inputs">
+                <label for="">Título da tarefa</label>
+                <input id="titleDel" type="text" placeholder="Título">
+            </div>
+
+            <div class="btnPopup">
+                <button id="delTask" class="btnDelete">
+                    Deletar tarefa
+                </button>
+            </div>
+        </div>
+
+        <div id="popupUpdate" class="popup popupUpdate">
+            <div class="titlePop">
+                <h2>Atualizar status</h2>
+
+                <button class="btnClose">X</button>
+            </div>
+
+            <div class="inputs">
+                <label for="">Status da tarefa</label>
+                <select id="statusUp">
+                    <option value="">Selecione o status</option>
+                    <option value="a fazer">A fazer</option>
+                    <option value="em andamento">Em andamento</option>
+                    <option value="concluído">Concluído</option>
+                </select>
+            </div>
+
+            <div class="btnPopup">
+                <button id="upTask" class="btnUpdate">
+                    Atualizar tarefa
+                </button>
+            </div>
+        </div>
+    </section>
+
+    </section>
+
+    <script src="./src/scripts/popups.js"></script>
+    <script src="./src/scripts/index.js"></script>
+</body>
+
+</html>
